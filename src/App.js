@@ -11,7 +11,7 @@ function App() {
   return (
     <div className="App">
       <div><h3>Input Sequence</h3><input type="text" onChange={handleChange} /></div>
-      <div><button onClick={() => setOutput(parseSequenceIntoSonicPiCode(inputSequence))}>Generate Sonic Pi Code</button></div>
+      <div><button onClick={() => parseSequenceIntoSonicPiCode(inputSequence)}>Generate Sonic Pi Code</button></div>
     </div>
   );
 }
