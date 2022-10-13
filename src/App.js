@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 
 function App() {
-  const [output, setOutput] = useState("");
   const [inputSequence, setInputSequence] = useState("");
   function handleChange(event) {
     setInputSequence(event.target.value);
