@@ -16,15 +16,13 @@ for note in parsed_sequence:
 f.close()
 */
 
-function parseSequenceIntoSonicPiCode(sequence, with_release = false) {
+function parseSequenceIntoSonicPiCode(inputSequence, with_release = false) {
     let synth = "mod_fm";
     let tempo = "0.25"
     let release = "0.1"
-    let parsedSequence = sequence.trim()
-    parsedSequence = parsedSequence.replace(/T/g, "B");
+    let parsedSequence = inputSequence.replace(/T/g, "B");
     let code = `use_synth :${synth}\n`;
     for (var i = 0; i < parsedSequence.length; i++) {
-        console.log(parsedSequence[i])
         if (parsedSequence[i] !== "") {
             if (with_release) {
                 code += `play :${parsedSequence[i]}, release: ${release}\n`;
@@ -34,8 +32,9 @@ function parseSequenceIntoSonicPiCode(sequence, with_release = false) {
             code += `sleep ${tempo}\n`;
      }
     }
-    navigator.clipboard.writeText(code.trim())
-    return code.trim();
+    code = code.replace("play : ", "")
+    navigator.clipboard.writeText(code)
+    return code;
 }
 
 
