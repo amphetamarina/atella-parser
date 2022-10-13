@@ -1,4 +1,3 @@
-import logo from './logo.svg';
 import './App.css';
 import parseSequenceIntoSonicPiCode from './parseSequenceIntoSonicPiCode';
 import { useState } from 'react';
